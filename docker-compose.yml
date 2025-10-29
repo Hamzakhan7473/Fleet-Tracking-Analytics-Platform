@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=local
+      - APP_NAME=Fleet Tracking API
+      - LOG_LEVEL=INFO
+      - AWS_REGION=us-east-1
+      - DDB_TABLE=fleet-gps-events
+      - S3_BUCKET=fleet-tracking-raw
+    volumes:
+      - ./app:/app/app
+      - ./reports:/app/reports
+
+
